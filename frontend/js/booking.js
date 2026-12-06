@@ -7,27 +7,38 @@
 async function populateRoomSelect() {
   const select = document.getElementById("room-select");
 
-  // TODO:
-  // 1. Call getRooms() from api.js
-  // 2. For each room, create an <option value="ROOM_ID">ROOM_NAME</option>
-  // 3. Append the options to `select`
+  const rooms = await getRooms();
+
+  rooms.forEach((room) => {
+    const option = document.createElement("option");
+    option.value = room.id;
+    option.textContent = room.name;
+    select.appendChild(option);
+  });
 }
+
 
 function handleBookingSubmit(event) {
   event.preventDefault();
 
   const statusEl = document.getElementById("form-status");
 
-  // TODO:
-  // 1. Read the form values (roomId, clubName, date, startTime, endTime, purpose)
-  //    Hint: use document.getElementById(...).value for each field
-  // 2. Build a bookingData object matching the shape described in api.js
-  // 3. Call createBooking(bookingData) from api.js
-  // 4. On success, show a message in statusEl (add class "success")
-  //    and consider resetting the form with event.target.reset()
-  // 5. On failure, show an error message in statusEl (add class "error")
+  const bookingData = {
+    roomId: document.getElementById("room-select").value,
+    clubName: document.getElementById("club-name").value,
+    date: document.getElementById("date").value,
+    startTime: document.getElementById("start-time").value,
+    endTime: document.getElementById("end-time").value,
+    purpose: document.getElementById("purpose").value,
+  };
 
-  statusEl.textContent = "TODO: implement handleBookingSubmit()";
+  // Stage 1: no backend yet, so just log it.
+  console.log("Booking submitted:", bookingData);
+
+  statusEl.textContent = "Booking submitted! (check the console)";
+  statusEl.className = "status-message success";
+
+  event.target.reset();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
