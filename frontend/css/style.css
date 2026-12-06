@@ -171,3 +171,39 @@ form button:hover {
 .status-message.success {
   color: #1a7a31;
 }
+/* ---- My customizations ---- */
+
+/* Font */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, sans-serif;
+  line-height: 1.6;
+  background: #faf7f5;
+}
+
+/* Colors: headings in a deeper UH red */
+h1, h2 {
+  color: #a50d26;
+  letter-spacing: 0.3px;
+}
+
+/* Spacing and softer corners on cards */
+h2 + div > *,
+#room-list > * {
+  padding: 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ---- Phone-sized screens ---- */
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+  #room-list {
+    grid-template-columns: 1fr; /* one card per row */
+    display: grid;
+  }
+}
