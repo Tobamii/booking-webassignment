@@ -32,7 +32,26 @@ const MOCK_ROOMS = [
   },
 ];
 
-let MOCK_BOOKINGS = [];
+let MOCK_BOOKINGS = [
+  {
+    id: "1",
+    roomId: "r1",
+    clubName: "Chess Club",
+    date: "2026-12-10",
+    startTime: "14:00",
+    endTime: "15:00",
+    purpose: "Weekly meeting",
+  },
+  {
+    id: "2",
+    roomId: "r2",
+    clubName: "Coding Club",
+    date: "2026-12-12",
+    startTime: "17:00",
+    endTime: "18:30",
+    purpose: "Project workshop",
+  },
+];
 
 // ---------- Rooms ----------
 
@@ -57,24 +76,30 @@ async function getRoomById(id) {
 // ---------- Bookings ----------
 
 async function getBookings() {
-  // TODO (Stage 1): return MOCK_BOOKINGS
-  // TODO (Stage 3): fetch("/api/bookings") and return the parsed JSON
+  return MOCK_BOOKINGS;
+
+  // STAGE 3: replace the line above with:
+  // const response = await fetch("/api/bookings");
+  // return await response.json();
 }
 
 async function createBooking(bookingData) {
-  // bookingData looks like:
-  // { roomId, clubName, date, startTime, endTime, purpose }
+  const newBooking = { id: String(Date.now()), ...bookingData };
+  MOCK_BOOKINGS.push(newBooking);
+  return newBooking;
 
-  // TODO (Stage 1): push a new object (with a generated id) into
-  //   MOCK_BOOKINGS and return it.
-  // TODO (Stage 3): fetch("/api/bookings", {
+  // STAGE 3: replace the lines above with:
+  // const response = await fetch("/api/bookings", {
   //   method: "POST",
   //   headers: { "Content-Type": "application/json" },
   //   body: JSON.stringify(bookingData),
-  // }) and return the parsed JSON.
+  // });
+  // return await response.json();
 }
 
 async function deleteBooking(id) {
-  // TODO (Stage 1): remove the matching booking from MOCK_BOOKINGS.
-  // TODO (Stage 3): fetch(`/api/bookings/${id}`, { method: "DELETE" }).
+  MOCK_BOOKINGS = MOCK_BOOKINGS.filter((booking) => booking.id !== id);
+
+  // STAGE 3: replace the line above with:
+  // await fetch(`/api/bookings/${id}`, { method: "DELETE" });
 }
