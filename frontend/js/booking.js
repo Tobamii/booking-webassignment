@@ -18,7 +18,7 @@ async function populateRoomSelect() {
 }
 
 
-function handleBookingSubmit(event) {
+async function handleBookingSubmit(event) {
   event.preventDefault();
 
   const statusEl = document.getElementById("form-status");
@@ -32,13 +32,15 @@ function handleBookingSubmit(event) {
     purpose: document.getElementById("purpose").value,
   };
 
-  // Stage 1: no backend yet, so just log it.
-  console.log("Booking submitted:", bookingData);
-
-  statusEl.textContent = "Booking submitted! (check the console)";
-  statusEl.className = "status-message success";
-
-  event.target.reset();
+  try {
+    await createBooking(bookingData);
+    statusEl.textContent = "Booking created!";
+    statusEl.className = "status-message success";
+    event.target.reset();
+  } catch (error) {
+    statusEl.textContent = error.message;
+    statusEl.className = "status-message error";
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
